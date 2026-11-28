@@ -66,7 +66,36 @@ export OTEL_PROPAGATORS=baggage,tracecontext
 
 ## Setup APItoolkit Middleware
 
-Next, register the middleware in the `app/Http/Kernel.php` file under the correct middleware group (e.g., `api`) or at the root, like so. This creates a customs spans which captures and sends http request info such as headers, requests and repsonse bodies, matched route etc. for each request
+Next, register the middleware. This creates a custom span that captures HTTP request info such as headers, request and response bodies, and the matched route for each request.
+
+#### Laravel 11 and later
+
+Register the middleware in `bootstrap/app.php`, globally or on a middleware group (e.g., `api`):
+
+```php
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    // ...
+    ->withMiddleware(function (Middleware $middleware) {
+        $middleware->append(\APIToolkit\Http\Middleware\APIToolkit::class); // all routes
+        // or only the api group:
+        // $middleware->api(append: [\APIToolkit\Http\Middleware\APIToolkit::class]);
+    })
+    ->create();
+```
+
+To monitor specific routes only, register an alias instead:
+
+```php
+->withMiddleware(function (Middleware $middleware) {
+    $middleware->alias(['apitoolkit' => \APIToolkit\Http\Middleware\APIToolkit::class]);
+})
+```
+
+#### Laravel 10 and earlier
+
+Register the middleware in `app/Http/Kernel.php` under a middleware group (e.g., `api`):
 
 ```php
 <?php
@@ -86,7 +115,7 @@ class Kernel extends HttpKernel
 }
 ```
 
-Alternatively, if you want to monitor specific routes, you can register the middleware, like so:
+To monitor specific routes only, register it as route middleware:
 
 ```php
 <?php
