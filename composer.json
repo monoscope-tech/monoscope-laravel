@@ -36,15 +36,15 @@
     }
   },
   "require": {
-    "illuminate/support": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
-    "illuminate/http": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0",
+    "illuminate/support": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0",
+    "illuminate/http": "^5.0|^6.0|^7.0|^8.0|^9.0|^10.0|^11.0|^12.0",
     "ext-json": "*",
     "ramsey/uuid": "^4.7",
     "open-telemetry/api": "^1.1",
     "apitoolkit/common": "^1.0.7"
   },
   "require-dev": {
-    "orchestra/testbench": "^8.10",
+    "orchestra/testbench": "^8.10|^9.0|^10.0",
     "mockery/mockery": "^1.6"
   },
   "config": {
