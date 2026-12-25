@@ -7,7 +7,6 @@ use OpenTelemetry\API\Trace\TracerProviderInterface;
 use OpenTelemetry\API\Globals;
 use Illuminate\Http\Request;
 use Closure;
-use Exception;
 use Ramsey\Uuid\Uuid;
 use  Apitoolkit\Common\Shared;
 
@@ -107,8 +106,4 @@ class APIToolkit
       Log::debug("APIToolkit: payload sent");
     }
   }
-}
-
-class InvalidClientMetadataException extends Exception
-{
 }

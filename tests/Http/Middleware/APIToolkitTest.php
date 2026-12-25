@@ -1,6 +1,6 @@
 <?php
 
-namespace APIToolkit\Http\Middleware;
+namespace APIToolkit\Tests\Http\Middleware;
 
 use Orchestra\Testbench\TestCase;
 use APIToolkit\Http\Middleware\APIToolkit;
